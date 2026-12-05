@@ -8,8 +8,18 @@ dependencies = [
     "esp-ppq",
     "numpy>=1.26",
     "onnx>=1.16",
-    "onnxruntime>=1.18",
     "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+# Choose exactly one runtime extra: cpu or cuda.
+cpu = [
+    "onnxruntime>=1.18",
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+cuda = [
+    "onnxruntime-gpu>=1.18",
     "torch>=2.2",
     "torchvision>=0.17",
 ]
@@ -17,3 +27,23 @@ dependencies = [
 [tool.uv]
 # This repository provides runnable scripts rather than an importable Python package.
 package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu124", extra = "cuda" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu124", extra = "cuda" },
+]
