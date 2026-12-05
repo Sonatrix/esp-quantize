@@ -27,6 +27,11 @@ cuda = [
 [tool.uv]
 # This repository provides runnable scripts rather than an importable Python package.
 package = false
+# CPU and CUDA extras intentionally select different package indexes for torch.
+# Declare them mutually exclusive so uv resolves each extra in its own fork.
+conflicts = [
+    [ { extra = "cpu" }, { extra = "cuda" } ],
+]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
