@@ -1,0 +1,19 @@
+[project]
+name = "esp-quantize"
+version = "0.1.0"
+description = "Train, export, and quantize models for ESP32-P4 with ESP-PPQ"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "esp-ppq",
+    "numpy>=1.26",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "Pillow>=10.0",
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+[tool.uv]
+# This repository provides runnable scripts rather than an importable Python package.
+package = false
