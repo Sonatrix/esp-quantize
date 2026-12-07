@@ -24,9 +24,14 @@ def main() -> int:
         raise NotADirectoryError(args.calibration)
 
     try:
-        from espdl import espdl_quantize_onnx
+        # The ESP-PPQ PyPI distribution exposes its API under esp_ppq, not espdl.
+        from esp_ppq.api import espdl_quantize_onnx
     except ImportError as exc:
-        raise SystemExit("ESP-PPQ is not installed. Run: pip install esp-ppq") from exc
+        raise SystemExit(
+            "Could not import ESP-PPQ. Install it into this uv environment with "
+            "`uv add esp-ppq` (or run `uv sync`) and invoke this script with `uv run`. "
+            "Check with: uv run python -c \"from esp_ppq.api import espdl_quantize_onnx; print('ESP-PPQ OK')\""
+        ) from exc
 
     try:
         from PIL import Image
@@ -34,7 +39,7 @@ def main() -> int:
         import torch
         from torch.utils.data import DataLoader, Dataset
     except ImportError as exc:
-        raise SystemExit("Install demo dependencies: pip install -r requirements.txt") from exc
+        raise SystemExit("Project dependencies are missing. Run: uv sync --extra cpu") from exc
 
     class ImageDataset(Dataset):
         extensions = {".jpg", ".jpeg", ".png", ".bmp"}
@@ -59,7 +64,7 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     export_name = f"model_{args.target}.espdl"
 
-    quant_graph = espdl_quantize_onnx(
+    espdl_quantize_onnx(
         onnx_import_file=str(args.onnx),
         espdl_export_file=str(args.output_dir / export_name),
         calib_dataloader=loader,
