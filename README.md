@@ -1,6 +1,7 @@
 # ESP-Quantize
 
 A practical Python workflow for training, exporting, quantizing, and locally validating vision models with Espressif ESP-PPQ for ESP32-P4.
+<img width="1466" height="677" alt="image" src="https://github.com/user-attachments/assets/d6fc6fe2-5a7a-4b20-ab39-fba47a36ff32" />
 
 ## Setup with uv
 
